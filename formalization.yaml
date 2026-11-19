@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (template of PalomarRegistry/PalomarTemplate, read on 19 November 2026).
+version: "v0.4"
+
+project:
+  name: "The critical window of the Derrida–Retaux model"
+  description: >-
+    Lean 4 and Mathlib formalization of all results of the paper: the uniform local limit of the
+    integer-valued Derrida–Retaux recursion in the critical window p = p_c + λN^-2 (Theorem 1.1),
+    the critical survival, mean and conditional asymptotics (Corollary 1.2), the constant in the
+    essential singularity of the free energy and the subcritical decay rate with its
+    near-critical constant (Theorem 1.3), and the convergence of the conditioned genealogies to a
+    growth-fragmentation cell system, including the completed trees with their mass marks
+    (Theorem 1.4), together with every numbered lemma, proposition and remark.
+  authors:
+    - "Igor Kortchemski"  # the Lean code was written by AI agents (see automation)
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Igor Kortchemski"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60J80", "60F05", "82B27"]
+
+sources:
+  - title: "The critical window of the Derrida–Retaux model"
+    authors:
+      - "Igor Kortchemski"
+    type: "article"
+    relationship: "formalizes"
+    note: >-
+      The final version of 19 November 2026 (SHA-256 of the TeX source
+      1f71757558455aa568d7f2dd5104d6f6684abc8a8957359957032c62eff85c5f). The formalization was
+      built from the manuscript of 18 November 2026 (SHA-256
+      42bea830fc46411c6f27ed9d80a9cbccffa447fdf031add65d8cc868883352f2), which has the same
+      numbered statements and labelled equations.
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "A max-type recursive model: some properties and open questions"
+    authors:
+      - "Xinxing Chen"
+      - "Bernard Derrida"
+      - "Yueyun Hu"
+      - "Mikhail Lifshits"
+      - "Zhan Shi"
+    id: "doi:10.1007/978-981-15-0302-3_6"
+    type: "article"
+    location: "https://arxiv.org/abs/1705.04787v2"
+    relationship: "background"
+    note: >-
+      The coarse critical bounds and the positive-energy criterion that the paper cites from this
+      work are proved in Lean, following its arguments.
+    author_endorsement: "not-contacted"
+  - title: "The stable Derrida–Retaux system at criticality"
+    authors:
+      - "Xinxing Chen"
+      - "Zhan Shi"
+    id: "doi:10.1007/978-3-030-60754-8_12"
+    type: "article"
+    location: "https://arxiv.org/abs/2006.06140v1"
+    relationship: "background"
+    note: >-
+      The all-order derivative bound (Theorem 1.2) used in Lemma 6.2 of the paper is proved in Lean
+      along §2 of this work, with a different counting argument in the proof of its Lemma 2.7.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The whole paper: all 35 numbered results (Theorems 1.1, 1.3, 1.4, 7.2, Corollary 1.2, and
+    every lemma, proposition and remark), with the correspondence in FORMALIZATION_REPORT.md.
+    Not formalized: results the paper only cites (the identification with the Hu–Mallein–Pain
+    cell system, the Brownian-tree remark). Four facts are proved inside other proofs but not
+    stated separately; they are listed in FORMALIZATION_REPORT.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+        - "Claude Opus"
+        - "Claude Sonnet"
+        - "GPT-6.2 Sol"
+        - "GPT-6 Luna"
+        - "GPT-6.2 Astra"
+        - "Kimi K3.1 Pro"
+      framework: "Claude Code; Codex CLI"
+      tool_setup: >-
+        Claude Code coordinating background agents (Claude Code and Codex CLI workers) with
+        Lean autoformalization skills; Lake builds, axiom checks, and a local Comparator run with
+        kernel replay.
+      cost:
+        wall_time: "about 12 hours (18–19 November 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local machines and a hosted virtual machine"
+      prompting_notes: >-
+        Each task received a written brief: the manuscript statement and lines, an audited proof
+        plan, the owned file, the allowed build command, and the rule that no sorry, axiom or
+        statement change is allowed.
+  spend_usd: "subscription-based"
+  notes: >-
+    Igor Kortchemski, the paper's author, is the author and maintainer of the formalization; AI
+    agents wrote all the Lean code, the proof plans and the reviews. The main statements were
+    approved by the author before proof work, then kept fixed and checked by hashes.
+
+fidelity:
+  divergences: >-
+    None in the statements. Conventions: p is clamped to [0, 1] in the initial law; extended
+    values (EReal, ℝ≥0∞) where the paper writes log 0 = −∞; Theorem 1.4 is stated in three stages
+    under each conditioning and asserts eventual positivity of the conditioning events; some
+    statements are slightly stronger than the paper's. Proof routes are recorded in
+    FORMALIZATION_REPORT.md.
+
+review:
+  status: "AI-reviewed; main statements approved by the paper's author; no human line-by-line review of the proofs"
+  reviewers:
+    - "none"
+  notes: >-
+    Independent AI reviewers compared every numbered result with the paper clause by clause; a
+    reviewer without access to the paper wrote out the 22 main statements from the Lean alone, and
+    another compared that read-back with the paper; the proofs of the 22 main statements were
+    re-audited against the paper. No mismatch was found.
+
+alignment:
+  namespace: "DerridaRetaux"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "DerridaRetaux.signed_local_limit_uniform"
+      module: "DerridaRetaux.Main.Window"
+      status: "proved"
+      note: "With signed_local_limit_sequence, signed_survival_limit, signed_mean_limit, signed_tilted_moments, signed_tilted_moments_diverge."
+    - source: "Corollary 1.2"
+      lean: "DerridaRetaux.critical_local_limit"
+      module: "DerridaRetaux.Main.Critical"
+      status: "proved"
+      note: "With critical_survival, critical_mean, critical_tilted_mass, critical_pgf, critical_conditional_tv, critical_conditional_moments, critical_higher_tilted_moments."
+    - source: "Theorem 1.3, supercritical constant"
+      lean: "DerridaRetaux.free_energy_constant"
+      module: "DerridaRetaux.Main.Energy"
+      status: "proved"
+      note: "√(p−p_c) log F_∞(p) → −π log m/κ as p ↓ p_c."
+    - source: "Theorem 1.3, subcritical rate"
+      lean: "DerridaRetaux.subcritical_rate"
+      module: "DerridaRetaux.Main.Energy"
+      status: "proved"
+      note: "Under an exponential moment beyond m; r(p)/√(p_c−p) → 2κ."
+    - source: "Theorem 1.4, exact-root conditioning"
+      lean: "DerridaRetaux.Genealogy.genealogies_root"
+      module: "DerridaRetaux.Main.Genealogy"
+      status: "proved"
+      note: "Full statement; the finite and unmarked stages are genealogies_root_finite and genealogies_root_unmarked."
+    - source: "Theorem 1.4, survival conditioning"
+      lean: "DerridaRetaux.Genealogy.genealogies_survival"
+      module: "DerridaRetaux.Main.Genealogy"
+      status: "proved"
+      note: "Full statement; the finite and unmarked stages are genealogies_survival_finite and genealogies_survival_unmarked."
+    - source: "Theorem 7.2 (local-limit transfer)"
+      lean: "DerridaRetaux.Genealogy.tree_transfer_root"
+      module: "DerridaRetaux.Genealogy.GeneralTransfer"
+      status: "proved"
+      note: "For an arbitrary local-limit family; tree_transfer_survival under the small-root hypothesis of the theorem."
+
+acknowledgements: >-
+  Mathlib and the Lean community; Lean's Comparator, leanchecker and nanoda for the statement
+  comparison and kernel replay.
