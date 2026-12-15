@@ -1,10 +1,14 @@
 # The critical window of the Derrida–Retaux model
 
-Lean 4 and Mathlib formalization of *The critical window of the Derrida–Retaux model* by Igor
-Kortchemski (final version of 19 November 2026). **All main results of the paper are proved in
-Lean — Theorems 1.1, 1.3, 1.4 and Corollary 1.2, together with every numbered lemma, proposition
-and remark — using only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no
-`sorry` outside `Challenge.lean`.**
+**Hexagon submission** · [hexagon:2612.02330v1](https://hexagonmath.org/2612.02330v1)
+
+This Lean 4 and Mathlib formalization of Igor Kortchemski’s November manuscript was completed
+on 19 November 2026. The Hexagon submission preserves the numbering of all 35 results and
+135 labelled equations.
+
+**All main results of the paper are proved in Lean — Theorems 1.1, 1.3, 1.4 and Corollary 1.2,
+together with every numbered lemma, proposition and remark — using only the axioms
+`propext`, `Classical.choice` and `Quot.sound`, with no `sorry` outside `Challenge.lean`.**
 
 Links: [statements](Challenge.lean) · [correspondence record](FORMALIZATION_REPORT.md) ·
 [verification](#verify)
@@ -131,5 +135,6 @@ proofs. See [FORMALIZATION_REPORT.md](FORMALIZATION_REPORT.md#how-the-formalizat
 ## License and citation
 
 The Lean code is released under the [Apache License 2.0](LICENSE); the license does not cover
-the paper. Cite the paper for its mathematics and this repository for the formalization.
+the paper. Cite [the paper](https://hexagonmath.org/2612.02330v1) for its mathematics and
+this repository for the formalization.
 Issues and pull requests are welcome.

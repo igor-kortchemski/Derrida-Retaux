@@ -2,14 +2,17 @@
 
 ## Scope and version
 
-- **Paper:** *The critical window of the Derrida–Retaux model*, by Igor Kortchemski, final
-  version of 19 November 2026 (SHA-256 of the TeX source
-  `1f71757558455aa568d7f2dd5104d6f6684abc8a8957359957032c62eff85c5f`); line numbers below refer
-  to it. The formalization was built from the manuscript of 18 November 2026, then titled
+- **Paper:** *The critical window of the Derrida–Retaux model*, by Igor Kortchemski,
+  manuscript of 19 November 2026 (SHA-256 of the TeX source
+  `1f71757558455aa568d7f2dd5104d6f6684abc8a8957359957032c62eff85c5f`).
+  The formalization was built from the manuscript of 18 November 2026, then titled
   *Critical windows, free energy and genealogies of the Derrida–Retaux model* (SHA-256
   `42bea830fc46411c6f27ed9d80a9cbccffa447fdf031add65d8cc868883352f2`). The two versions have the
   same 35 numbered statements and the same 135 labelled equations, word for word; they differ in
   citations and in details of some proofs.
+- The **Hexagon submission** [hexagon:2612.02330v1](https://hexagonmath.org/2612.02330v1)
+  preserves the numbering of all 35 results and 135 labelled equations. The source lines in
+  the correspondence table refer to the 19 November manuscript.
 - **Scope:** the whole paper — every theorem, proposition, lemma, corollary and remark of §1–§7
   (35 numbered results), including the general transfer theorem of §7.
 - **Lean and Mathlib:** Lean `v4.35.0`, Mathlib `v4.35.0` (commit `56a00585`), as pinned in

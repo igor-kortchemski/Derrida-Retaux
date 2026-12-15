@@ -26,10 +26,13 @@ sources:
   - title: "The critical window of the Derrida–Retaux model"
     authors:
       - "Igor Kortchemski"
+    id: "hexagon:2612.02330v1"
     type: "article"
+    location: "https://hexagonmath.org/2612.02330v1"
     relationship: "formalizes"
     note: >-
-      The final version of 19 November 2026 (SHA-256 of the TeX source
+      The Hexagon submission preserves the numbering of all 35 results and 135 labelled equations
+      in the manuscript checked on 19 November 2026 (SHA-256 of the TeX source
       1f71757558455aa568d7f2dd5104d6f6684abc8a8957359957032c62eff85c5f). The formalization was
       built from the manuscript of 18 November 2026 (SHA-256
       42bea830fc46411c6f27ed9d80a9cbccffa447fdf031add65d8cc868883352f2), which has the same
