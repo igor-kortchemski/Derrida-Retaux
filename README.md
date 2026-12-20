@@ -118,9 +118,11 @@ To check the axioms of a main statement, open a file with `import DerridaRetaux.
 Comparator (`lake comparator`, see
 [Challenges and External Checkers](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/))
 with [`comparator.json`](comparator.json) checks that `Solution` proves exactly the statements
-of `Challenge.lean` from the permitted axioms. A local comparison of this candidate passed on
-19 November 2026, with kernel replay by `leanchecker` and `nanoda`; it is not an official
-Palomar report.
+of `Challenge.lean` from the permitted axioms. It selects the 22 main statements; every other
+declaration they reach, compiler-generated auxiliary lemmas included, is compared in full. A local
+comparison passed on 19 November 2026, and again on 20 December 2026 with the present
+`comparator.json`, which no longer selects 12 such auxiliary lemmas; both runs had kernel replay
+by `leanchecker` and `nanoda`. These are not official Palomar reports.
 
 ## How it was made
 

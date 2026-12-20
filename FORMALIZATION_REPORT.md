@@ -116,7 +116,9 @@ Checked on 19 November 2026, on this candidate:
 - **Statements:** `Challenge.lean` (856 lines, Mathlib imports only) states the 22 main results
   with their definitions; a local Comparator run found that `Solution` proves exactly these
   statements from the permitted axioms, with kernel replay by `leanchecker` and `nanoda`. This is
-  not an official Palomar report.
+  not an official Palomar report. On 20 December 2026, `comparator.json` stopped selecting 12
+  compiler-generated auxiliary lemmas (`X._proof_N`), which are now compared in full, proofs
+  included; the build and the local Comparator run, with the same kernel replay, passed again.
 - **Fidelity:** independent reviewers compared every numbered result with the paper clause by
   clause, and a reviewer without access to the paper wrote out the 22 main statements from the
   Lean alone, then compared with the paper; no mismatch was found.

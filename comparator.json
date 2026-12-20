@@ -23,19 +23,7 @@
     "DerridaRetaux.Genealogy.genealogies_root_unmarked",
     "DerridaRetaux.Genealogy.genealogies_survival_unmarked",
     "DerridaRetaux.Genealogy.genealogies_root",
-    "DerridaRetaux.Genealogy.genealogies_survival",
-    "DerridaRetaux.Genealogy.LawOf._proof_1",
-    "DerridaRetaux.Genealogy.Weak._proof_1",
-    "DerridaRetaux.Genealogy.atomDist._proof_1",
-    "DerridaRetaux.Genealogy.countingMeasure._proof_1",
-    "DerridaRetaux.Genealogy.instDecidableEqCell.decEq._proof_1",
-    "DerridaRetaux.Genealogy.instDecidableEqCell.decEq._proof_3",
-    "DerridaRetaux.Genealogy.instDecidableEqCell.decEq._proof_4",
-    "DerridaRetaux.Genealogy.instDecidableEqCell.decEq._proof_5",
-    "DerridaRetaux.initLaw._proof_1",
-    "DerridaRetaux.kappa._proof_1",
-    "DerridaRetaux.kappa._proof_2",
-    "DerridaRetaux.profile._proof_1"
+    "DerridaRetaux.Genealogy.genealogies_survival"
   ],
   "definition_names": [],
   "permitted_axioms": [
