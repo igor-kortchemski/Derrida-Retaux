@@ -121,7 +121,8 @@ fidelity:
 review:
   status: "AI-reviewed; main statements approved by the paper's author; no human line-by-line review of the proofs"
   reviewers:
-    - "none"
+    - "Claude Sonnet"
+    - "Claude Opus"
   notes: >-
     Independent AI reviewers compared every numbered result with the paper clause by clause; a
     reviewer without access to the paper wrote out the 22 main statements from the Lean alone, and
@@ -165,7 +166,11 @@ alignment:
       lean: "DerridaRetaux.Genealogy.tree_transfer_root"
       module: "DerridaRetaux.Genealogy.GeneralTransfer"
       status: "proved"
-      note: "For an arbitrary local-limit family; tree_transfer_survival under the small-root hypothesis of the theorem."
+      note: >-
+        LocalLimitFamily requires a positive continuous profile, uniform convergence of the
+        rescaled tilted coefficients on bounded mass ranges and uniform convergence of the
+        zero-mass probabilities to one, both away from time zero. For tree_transfer_survival,
+        the rescaled root mass must also tend to zero in probability given survival.
 
 acknowledgements: >-
   Mathlib and the Lean community; Lean's Comparator, leanchecker and nanoda for the statement

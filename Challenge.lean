@@ -27,10 +27,10 @@ The statement interface: the definitions of the model and the statements of Theo
 (`thm:energy`) of the manuscript, with `sorry` proofs, restated verbatim from the
 development with Mathlib-only imports. `Solution.lean` exports the proved declarations
 with the same names; it does not import this file. Theorem 1.3 is stated together with its
-existence claims (`F_∞`, `r`; see `lem:representation`(i)). Theorem 1.4 (`thm:tree`) enters in
-stages: here its finite stage, parts (i)–(ii) (`genealogies_root_finite`,
-`genealogies_survival_finite`) with the definitions they reach; the completed-tree stages (iii)
-are added when they are frozen.
+existence claims (`F_∞`, `r`; see `lem:representation`(i)). Theorem 1.4 (`thm:tree`) has three stages
+under both exact-root and survival conditioning. The finite stage covers the J₁ mass process,
+ordered skeletons and edge paths. The unmarked stage gives rooted Gromov–Hausdorff convergence
+of completed trees. The full statements also give convergence of the trees with mass marks.
 -/
 @[expose] public section
 

@@ -56,12 +56,15 @@ takes a different route, the report says so in its *Proof route* column.
    p_c`, is derived at the end of §4.
 3. **Geometric comparison and the free energy** (§5;
    [`Window/Continuation.lean`](DerridaRetaux/Window/Continuation.lean),
-   [`FreeEnergy/`](DerridaRetaux/FreeEnergy)). Exponential barriers continue the profile to all
-   times, completing Theorem 1.1. The same comparison relates the pole of the parameter flow to
-   the free energy: near the pole, truncated profiles produce a fixed law with positive free
-   energy, and the generation at which it appears gives the constant `−π log m/κ`. The monotone
-   bounds on `m⁻ⁿ E X_n` [HS18, CDHLS19] and the positivity criterion [CEGM84, CDHLS19] are
-   proved in Lean (`FreeEnergy/Basic.lean`, `Imported/`); the exit-time view of the free energy
+   [`FreeEnergy/`](DerridaRetaux/FreeEnergy)). Exponential barriers extend the local limit to
+   all admissible times in Theorem 1.1. Near the pole, repeated halving of the scale gives a
+   lower bound on the free energy by comparison with a fixed law of positive free energy.
+   For the matching upper bound, the proof truncates the law at restart. Before the pole,
+   an exponential barrier bounds the mean of the resulting process and hence its free energy
+   via `m⁻ⁿ E X_n`. The generating function `E[m^X]` of the original restart law bounds the
+   error from the discarded tail. Together these bounds give `−π log m/κ` in Theorem 1.3.
+   Lean also proves the monotone bounds on `m⁻ⁿ E X_n` [HS18, CDHLS19] and the positivity
+   criterion [CEGM84, CDHLS19] (`FreeEnergy/Basic.lean`, `Imported/`). The exit-time argument
    goes back to Derrida–Retaux [DR14].
 4. **The subcritical rate** (§6; [`Subcritical/`](DerridaRetaux/Subcritical)). Generations of
    order `(p_c − p)^{−1/2}` are linked to the rate at fixed `p` through the radius of
@@ -71,14 +74,22 @@ takes a different route, the report says so in its *Proof route* column.
    their Lemma 2.7. A contraction estimate of Chen–Hu–Shi [CHS22, Lemma 4.5] and trapping and
    escape for a scalar recursion locate the radius, giving `r(p)/√(p_c − p) → 2κ`.
 5. **Genealogies** (§7; [`Genealogy/`](DerridaRetaux/Genealogy)). The genealogy is cut into
-   cells, maximal unary chains of vertices with positive mass. The transfer theorem (Theorem
-   7.2, for any uniform local-limit profile) turns local coefficients into conditional offspring
-   kernels. Conditional independence over successive divisions, following Hu–Mallein–Pain
-   [HMP20, Lemma 4.2 and proof of Theorem 4.5], and population bounds give convergence on finite
-   truncations. Control of the largest mass near the terminal height gives the completed trees,
-   unmarked and with their mass marks. The continuum lifetime and splitting laws were derived
-   formally by Chen–Dagard–Derrida–Shi [CDDS20]; at criticality the limit is the cell system of
-   [HMP20], an identification the paper cites and Lean does not formalize.
+   cells, maximal unary chains of vertices with positive mass. Theorem 7.2 uses two uniform
+   limits over generations `ηN ≤ n ≤ ⌊Nh⌋` for each `η > 0`. The rescaled tilted coefficients
+   `N² w_n(k)` approach a positive continuous profile `f(n/N, k/N)` uniformly for `1 ≤ k ≤ RN`
+   with `R > 0` fixed, and `P(X_n = 0)` tends uniformly to one. In the critical window,
+   the second limit follows from the survival estimate in Theorem 1.1. Both limits enter
+   the estimates for the conditional offspring kernels.
+
+   Conditional independence over successive divisions [HMP20, Lemma 4.2 and proof of
+   Theorem 4.5] and population bounds give convergence on finite truncations. Theorem 7.2
+   also gives convergence of the unmarked completed trees. Under survival conditioning it
+   requires the rescaled root mass to tend to zero in probability, which follows in the
+   window from the conditional mean bound. For Theorem 1.4, control of the largest mass
+   near the terminal height gives convergence with mass marks. Chen–Dagard–Derrida–Shi
+   [CDDS20] derived the continuum lifetime and splitting laws formally. At criticality the
+   limit is the cell system of Hu–Mallein–Pain [HMP20], an identification the paper cites
+   and Lean does not formalize.
 
 **References.**
 
