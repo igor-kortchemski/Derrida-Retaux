@@ -47,7 +47,7 @@ sources:
     id: "doi:10.1007/978-981-15-0302-3_6"
     type: "article"
     location: "https://arxiv.org/abs/1705.04787v2"
-    relationship: "background"
+    relationship: "formalizes"
     note: >-
       The coarse critical bounds and the positive-energy criterion that the paper cites from this
       work are proved in Lean, following its arguments.
@@ -59,10 +59,12 @@ sources:
     id: "doi:10.1007/978-3-030-60754-8_12"
     type: "article"
     location: "https://arxiv.org/abs/2006.06140v1"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       The all-order derivative bound (Theorem 1.2) used in Lemma 6.2 of the paper is proved in Lean
       along §2 of this work, with a different counting argument in the proof of its Lemma 2.7.
+      For Y identically one, Lean applies the bound from generation one and treats the initial
+      generation separately.
     author_endorsement: "not-contacted"
 
 related_formalizations: []

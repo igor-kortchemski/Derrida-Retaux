@@ -43,9 +43,19 @@ takes a different route, the report says so in its *Proof route* column.
    (general `m`). Coupling the Bernoulli choices that select the nonzero leaf masses and
    differentiating in `p` compares nearby parameters through a walk killed at zero (in Lean, a
    backward survival kernel). This gives estimates uniform in the window `|p − p_c|(n+1)² ≤ η`.
-   The rescaled weights `N² w_{⌊Nt⌋}(1+⌊Nx⌋)` then have a common Hölder-¼ modulus and uniformly
-   integrable cubic moments, so they are relatively compact, and the moment recursions pass to
-   every limit profile.
+
+   The rescaled weights `N² w_{⌊Nt⌋}(1+⌊Nx⌋)` can jump at mesh boundaries. For bounded `λ`
+   and sufficiently small `T > 0`, fix a strip `[a,T] × [0,∞)` with `0 < a < T`. For large
+   `N` and two points at sup distance `r` in this strip, the discrete estimates bound differences
+   between the corner values of their mesh cells by `ωₐ(r + 3/N)`, where `ωₐ(u) = Cₐ(u + u^(1/4))`.
+   [Bilinear interpolation](DerridaRetaux/Window/Compact.lean) gives continuous, uniformly
+   bounded functions with the same oscillation bound. Along any sequence with `N → ∞`, this
+   bound controls the tail for each tolerance, and uniform continuity on compact sets handles
+   the finitely many earlier interpolants. Arzelà–Ascoli yields a subsequence converging
+   uniformly on compact subsets of `(0,T) × [0,∞)`. The interpolation error on each strip
+   is at most `ωₐ(3/N) → 0`, so the original weights converge to the same limit along that
+   subsequence. Uniform control of the cubic tails then lets the moment recursions pass to
+   the limit.
 2. **The entrance profile** (§4; [`Entrance/`](DerridaRetaux/Entrance),
    [`Analysis/`](DerridaRetaux/Analysis), [`Critical/`](DerridaRetaux/Critical)). Corrected
    second and third moments turn the Riccati equation of the Laplace transform into a linear
