@@ -10,9 +10,10 @@
   `42bea830fc46411c6f27ed9d80a9cbccffa447fdf031add65d8cc868883352f2`). The two versions have the
   same 35 numbered statements and the same 135 labelled equations, word for word; they differ in
   citations and in details of some proofs.
-- The **Hexagon submission** [hexagon:2612.02330v1](https://hexagonmath.org/2612.02330v1)
-  preserves the numbering of all 35 results and 135 labelled equations. The source lines in
-  the correspondence table refer to the 19 November manuscript.
+- **Public preprint:** [hexagon:2612.02330v2](https://hexagonmath.org/2612.02330v2) preserves the
+  numbering of all 35 results and 135 labelled equations. The source lines in the correspondence
+  table refer to the 19 November manuscript. The selected statements were rechecked against v2
+  on 23 December 2026 (TeX SHA-256 `9cdf44a1ff756aca2f91247e3a7f117e6a52d3e4089db984d714983eafda6fba`).
 - **Scope:** the whole paper — every theorem, proposition, lemma, corollary and remark of §1–§7
   (35 numbered results), including the general transfer theorem of §7.
 - **Lean and Mathlib:** Lean `v4.35.0`, Mathlib `v4.35.0` (commit `56a00585`), as pinned in
@@ -20,6 +21,24 @@
 
 A paper result counts as covered only by a proved Lean declaration with the same mathematical
 content, or by a checked specialization of a proved, more general one.
+
+## Hexagon v2 statement audit
+
+Codex reviewed the 22 declarations in `comparator.json`, including their shared hypotheses and
+definitions in `Challenge.lean`. The v2 source retains the statements of Theorems 1.1 and 1.3 and
+Corollary 1.2. Theorem 1.4 now explicitly calls the `k_N` positive integers, as Lean already does.
+
+| v2 reference | Checked declarations | Correspondence |
+| --- | ---: | --- |
+| Theorem 1.1, pp. 2–3 | 6 | Uniform convergence on compact triples, the moving-parameter local limit, local uniform survival and mean limits, and convergence or divergence of moments through order three on the respective sides of the half-pole. |
+| Corollary 1.2, p. 3 | 8 | Uniformity over all positive masses, survival, mean, tilted mass, the generating function, the geometric conditional law and its positive moments, and higher tilted moments under the stated integrability hypothesis. |
+| Theorem 1.3, p. 4 | 2 | Existence of free energy and its right-hand asymptotic, and the common positive subcritical survival and mean rate with its left-hand asymptotic, under the extra exponential moment. |
+| Theorem 1.4, pp. 4–5 and §7.1 | 6 | For each conditioning, the finite `J₁`, skeleton and edge-path limits, rooted Gromov–Hausdorff convergence, and the full result including the closed incident-mass graph. The exact-root limits start at `x`, and the survival limits start at zero. |
+
+In Theorem 1.4 the finite claims cover `0 ≤ T < h`. The complete claims use the completion of
+the chronological tree and the closure of its incident-mass graph. Lean also states eventual
+positivity of the conditioning events. The cited identification with the Hu–Mallein–Pain system
+at `c = 0, h = 1` is outside the Lean scope.
 
 ## Result correspondence
 

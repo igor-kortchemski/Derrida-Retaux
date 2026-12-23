@@ -21,11 +21,11 @@ permissions:
 jobs:
   verify:
     if: ${{ !github.event.repository.private }}
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@7bed2344ec58b90a2dd1e6afc738daaee4c937f5
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+      pipeline_commit: 7bed2344ec58b90a2dd1e6afc738daaee4c937f5
       request_id: ${{ inputs.request_id }}
       mode: full
       execution_profile: palomar-standard-v1

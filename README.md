@@ -1,10 +1,10 @@
 # The critical window of the Derrida–Retaux model
 
-**Hexagon submission** · [hexagon:2612.02330v1](https://hexagonmath.org/2612.02330v1)
+**Preprint** · [hexagon:2612.02330v2](https://hexagonmath.org/2612.02330v2)
 
 This Lean 4 and Mathlib formalization of Igor Kortchemski’s November manuscript was completed
-on 19 November 2026. The Hexagon submission preserves the numbering of all 35 results and
-135 labelled equations.
+on 19 November 2026. The 22 statements selected by Comparator have been checked against
+Hexagon v2, which preserves the numbering of all 35 results and 135 labelled equations.
 
 **All main results of the paper are proved in Lean — Theorems 1.1, 1.3, 1.4 and Corollary 1.2,
 together with every numbered lemma, proposition and remark — using only the axioms
@@ -87,9 +87,9 @@ takes a different route, the report says so in its *Proof route* column.
    requires the rescaled root mass to tend to zero in probability, which follows in the
    window from the conditional mean bound. For Theorem 1.4, control of the largest mass
    near the terminal height gives convergence with mass marks. Chen–Dagard–Derrida–Shi
-   [CDDS20] derived the continuum lifetime and splitting laws formally. At criticality the
-   limit is the cell system of Hu–Mallein–Pain [HMP20], an identification the paper cites
-   and Lean does not formalize.
+  [CDDS20] derived the continuum lifetime and splitting laws formally. Lean proves convergence
+  to the cell system defined by (1.14). At `c = 0` and `h = 1`, the paper identifies that limit
+  with the Hu–Mallein–Pain cell system [HMP20]. This cited identification is outside the Lean scope.
 
 **References.**
 
@@ -148,6 +148,6 @@ proofs. See [FORMALIZATION_REPORT.md](FORMALIZATION_REPORT.md#how-the-formalizat
 ## License and citation
 
 The Lean code is released under the [Apache License 2.0](LICENSE); the license does not cover
-the paper. Cite [the paper](https://hexagonmath.org/2612.02330v1) for its mathematics and
+the paper. Cite [the paper](https://hexagonmath.org/2612.02330v2) for its mathematics and
 this repository for the formalization.
 Issues and pull requests are welcome.
